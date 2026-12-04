@@ -104,7 +104,7 @@ You can pass additional options under the `configuration` key:
 | Option | Type | Default | Description |
 |---|---|---|---|
 | `anonymous` | boolean | `false` | Allows unauthenticated subscribers to connect without a JWT token. |
-| `cors_origins` | list of strings | — | Domains allowed to make cross-origin requests to the Mercure hub. Requires environment-specific values in your YAML — see the [routing step warning](#2-define-the-route) before using. |
+| `cors_origins` | list of `string` values | — | Domains allowed to make cross-origin requests to the Mercure hub. Requires environment-specific values in your YAML — see the [routing step warning](#2-define-the-route) before using. |
 | `history_size` | integer | `0` | Number of updates kept in the history. `0` keeps every update. |
 
 Mercure stores published updates on the service disk so that subscribers can catch up on missed updates with `Last-Event-ID`.
