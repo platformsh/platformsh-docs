@@ -98,12 +98,21 @@ You can pass additional options under the `configuration` key:
     anonymous: true
     cors_origins:
       - "https://your-frontend.example.com"
+    history_size: 100000
 ```
 
 | Option | Type | Default | Description |
 |---|---|---|---|
 | `anonymous` | boolean | `false` | Allows unauthenticated subscribers to connect without a JWT token. |
 | `cors_origins` | list of strings | — | Domains allowed to make cross-origin requests to the Mercure hub. Requires environment-specific values in your YAML — see the [routing step warning](#2-define-the-route) before using. |
+| `history_size` | integer | `0` | Number of updates kept in the history. `0` keeps every update. |
+
+Mercure stores published updates on the service disk so that subscribers can catch up on missed updates with `Last-Event-ID`.
+By default, the history is never cleaned up and grows until the disk is full.
+Set `history_size` to limit how many updates are kept: older ones are removed as new updates are published.
+
+The history database file doesn't shrink when old updates are removed.
+Its space is reused for new updates.
 
 ### 2. Define the route
 
@@ -206,7 +215,7 @@ With the above definition, the application container now has [access to the serv
 
 ### Example configuration
 
-### [Service definition](/add-services.html)
+### [Service definition](/add-services/_index.md)
 
 ```yaml {configFile="services"}
 # The name of the service container. Must be unique within a project.
