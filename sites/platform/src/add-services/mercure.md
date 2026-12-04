@@ -109,7 +109,8 @@ You can pass additional options under the `configuration` key:
 
 Mercure stores published updates on the service disk so that subscribers can catch up on missed updates with `Last-Event-ID`.
 By default, the history is never cleaned up and grows until the disk is full.
-Set `history_size` to limit how many updates are kept: older ones are removed as new updates are published.
+Set `history_size` to limit how many updates are kept.
+Cleanup runs periodically, so the stored history can temporarily exceed the configured value between cleanups.
 
 The history database file doesn't shrink when old updates are removed.
 Its space is reused for new updates.
