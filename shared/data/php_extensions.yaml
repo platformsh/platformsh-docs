@@ -1785,3 +1785,95 @@ grid:
       - opcache
     with-webp:
       - imagick
+  "8.6":
+    available:
+      - amqp
+      - apcu
+      - blackfire
+      - datadog-profiling
+      - enchant
+      - event
+      - ffi
+      - geoip
+      - gmp
+      - gnupg
+      - grpc
+      - http
+      - igbinary
+      - imagick
+      - imap
+      - ldap
+      - lz4
+      - mailparse
+      - memcached
+      - mongodb
+      - msgpack
+      - oauth
+      - odbc
+      - openswoole
+      - opentelemetry
+      - pdo_dblib
+      - pdo_firebird
+      - pdo_odbc
+      - pdo_pgsql
+      - pdo_sqlsrv
+      - pgsql
+      - protobuf
+      - raphf
+      - rdkafka
+      - readline
+      - redis
+      - shmop
+      - snappy
+      - snmp
+      - sodium
+      - ssh2
+      - sybase
+      - tideways
+      - tidy
+      - uuid
+      - xdebug
+      - xmlrpc
+      - xsl
+      - yaml
+      - zstd
+    default:
+      - bcmath
+      - bz2
+      - calendar
+      - ctype
+      - curl
+      - dba
+      - dom
+      - exif
+      - fileinfo
+      - ftp
+      - gd
+      - gettext
+      - iconv
+      - intl
+      - mbstring
+      - mysqli
+      - mysqlnd
+      - pdo
+      - pdo_mysql
+      - pdo_sqlite
+      - phar
+      - posix
+      - simplexml
+      - soap
+      - sockets
+      - sqlite3
+      - sysvmsg
+      - sysvsem
+      - sysvshm
+      - tokenizer
+      - xml
+      - xmlreader
+      - xmlwriter
+      - zip
+    built-in:
+      - json
+      - opcache
+    with-webp:
+      - imagick
