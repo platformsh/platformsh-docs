@@ -47,10 +47,10 @@
     ],
     "versions": {
       "supported": [
-        "26.8",
-        "26.3"
+        "26.8"
       ],
       "deprecated": [
+        "26.3",
         "25.8",
         "25.3",
         "24.3",
@@ -809,6 +809,7 @@
     "type": "postgresql",
     "versions": {
       "supported": [
+        "19",
         "18",
         "17",
         "16",
