@@ -308,6 +308,7 @@
     "type": "gotenberg",
     "versions": {
       "supported": [
+        "9",
         "8"
       ],
       "deprecated": []
@@ -897,6 +898,7 @@
     "type": "rabbitmq",
     "versions": {
       "supported": [
+        "4.4",
         "4.3"
       ],
       "deprecated": []
