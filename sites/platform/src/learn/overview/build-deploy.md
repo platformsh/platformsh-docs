@@ -269,6 +269,61 @@ The new schedule applies from the next maintenance cycle, so a run that's alread
 You can postpone a scheduled maintenance event multiple times within a seven-day window.
 The new date must fall within the allowable range shown in the Console.
 
+### Trigger a maintenance redeploy manually
+
+When your project has a maintenance window, {{% vendor/name %}} applies patch updates to your services' container images only during that window.
+A regular deployment or redeploy doesn't apply them.
+
+When an urgent security update is released, you might not want to wait for your next maintenance window.
+For critical fixes, {{% vendor/name %}} may also decide to apply the update for you outside of your maintenance window.
+
+To apply pending patch updates yourself, trigger a maintenance redeploy with the CLI:
+
+1. Find your project ID:
+
+   ```bash
+   platform projects
+   ```
+
+   The project ID is in the `ID` column.
+   It's also in the Console URL and under **Project Settings**.
+   If you run the following commands from inside your project's Git checkout, you can leave out `-p <project_id>`.
+
+2. Find your environment ID:
+
+   ```bash
+   platform environments -p <project_id>
+   ```
+
+   Use the value in the `ID` column, for example `main`.
+   If the ID contains a `/`, write it as `%2F` in the path.
+
+3. Trigger the maintenance redeploy:
+
+   ```bash
+   platform project:curl -p <project_id> -X POST \
+     /environments/<environment_id>/maintenance-redeploy --json '{"safe": true}'
+   ```
+
+   The `safe` option redeploys the environment even if its last deployment failed, and always applies the latest patch updates.
+   Start with your production environment, then repeat for each environment you want to update.
+   A project admin can redeploy all active environments at once:
+
+   ```bash
+   platform project:curl -p <project_id> -X POST /maintenance-redeploy --json '{"safe": true}'
+   ```
+
+4. Follow the progress:
+
+   ```bash
+   platform activity:list -p <project_id> -e <environment_id>
+   platform activity:log -p <project_id> <activity_id>
+   ```
+
+   The activity is titled "Maintenance Window for environment ..., redeploying".
+
+Like a scheduled maintenance redeployment, a manual one can cause brief downtime.
+
 ### Turn off a maintenance window
 
 A maintenance window can't be turned off from the Console or CLI.
