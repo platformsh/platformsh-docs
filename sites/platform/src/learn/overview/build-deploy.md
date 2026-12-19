@@ -269,6 +269,60 @@ The new schedule applies from the next maintenance cycle, so a run that's alread
 You can postpone a scheduled maintenance event multiple times within a seven-day window.
 The new date must fall within the allowable range shown in the Console.
 
+### Trigger a maintenance redeploy manually
+
+If your project has a maintenance window, {{% vendor/name %}} applies patch updates to your services' container images only during that window.
+Regular deployments and redeploys don't apply them.
+
+You can apply an urgent security update without waiting for your next maintenance window.
+
+To apply pending patch updates, trigger a maintenance redeploy with the CLI:
+
+1. Find your project ID:
+
+   ```bash
+   platform projects
+   ```
+
+   Copy the value in the `ID` column.
+   You can also find the project ID in the Console URL or under **Project Settings**.
+   If you run the following commands from your project's Git repository, omit `-p <project_id>`.
+
+2. Find your environment ID:
+
+   ```bash
+   platform environments -p <project_id>
+   ```
+
+   Copy the value in the `ID` column, for example `main`.
+   If the ID contains a `/`, replace it with `%2F` in the API path.
+
+3. Trigger the maintenance redeploy:
+
+   ```bash
+   platform project:curl -p <project_id> -X POST \
+     /environments/<environment_id>/maintenance-redeploy --json '{"safe": true}'
+   ```
+
+   The `safe` option redeploys the environment even if its last deployment failed and applies the latest patch updates.
+   Start with your production environment, then repeat for each environment you want to update.
+   To redeploy all active environments at once, run the following command as a project admin:
+
+   ```bash
+   platform project:curl -p <project_id> -X POST /maintenance-redeploy --json '{"safe": true}'
+   ```
+
+4. Follow the progress:
+
+   ```bash
+   platform activity:list -p <project_id> -e <environment_id>
+   platform activity:log -p <project_id> <activity_id>
+   ```
+
+   Look for the activity titled "Maintenance Window for environment ..., redeploying".
+
+A manual maintenance redeploy can cause brief downtime, the same as a scheduled one.
+
 ### Turn off a maintenance window
 
 A maintenance window can't be turned off from the Console or CLI.
