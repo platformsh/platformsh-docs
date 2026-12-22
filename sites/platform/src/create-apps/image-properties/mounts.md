@@ -64,16 +64,16 @@ mounts:
     source_path: uploads
   '/.tmp_platformsh':
     source: tmp
-    source_path: files/.tmp_platformsh
+    source_path: .tmp_platformsh
   '/build':
     source: local
-    source_path: files/build
+    source_path: build
   '/.cache':
     source: tmp
-    source_path: files/.cache
+    source_path: .cache
   '/node_modules/.cache':
     source: tmp
-    source_path: files/node_modules/.cache
+    source_path: node_modules/.cache
 ```
 
 For examples of how to set up a `service` mount, see the dedicated [Network Storage page](/add-services/network-storage.md).
