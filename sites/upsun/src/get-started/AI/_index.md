@@ -35,6 +35,7 @@ AI tool integration
 [Google Gemini](https://ai.google.dev/docs),
 [Azure OpenAI](https://learn.microsoft.com/en-us/azure/ai-services/openai/),
 [AWS Bedrock](https://docs.aws.amazon.com/bedrock/),
+[Nodecode Cyber v1](https://nodecode.ai/cyber),
 and any other HTTP-based API service
 - **AI Frameworks**: [LangChain](https://docs.langchain.com/oss/python/langchain/install),
 [LlamaIndex](https://docs.llamaindex.ai/), [Chainlit](https://docs.chainlit.io/),

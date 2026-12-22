@@ -32,6 +32,9 @@ for Python, Node.js, and other languages
 - **Azure OpenAI**: Use the [Azure OpenAI client libraries](https://learn.microsoft.com/en-us/azure/ai-services/openai/) for Python,
 Node.js, and other languages
 - **AWS Bedrock**: Use the [AWS Bedrock client libraries](https://docs.aws.amazon.com/bedrock/) for Python, Node.js, and other languages
+- **Nodecode Cyber v1**: An OpenAI-compatible API (abliterated DeepSeek V4.1 Flash, zero data retention).
+  Use the [OpenAI client libraries](https://platform.openai.com/docs/libraries) with the base URL set to
+  `https://api.nodecode.ai/v1`, or connect the [Nodecode agent](https://nodecode.ai/docs/)
 - **Other providers**: Integrate with any API that provides HTTP endpoints
 
 Your application code handles the API calls and response processing. Upsun doesn't
